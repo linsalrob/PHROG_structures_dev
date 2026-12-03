@@ -148,6 +148,15 @@ but no oligomer structure were assigned as monomers.
 The summary files are served from Pages because the bucket sends no CORS headers. Max PAE is in
 the full files only: it is about 31.4 Å for nearly every model.
 
+`avgif_pae` is not a distance. It is the normalised interface PAE that pDockQ2 is built from: for
+each chain, the mean of 1/(1+(PAE/10 Å)²) over residue pairs whose CA atoms are within 8 Å across
+its interfaces, so it runs from 0 to 1 and higher is better. Susie computes it with
+`calc_pdockq2` in [phlegm `src/metrics.py`](https://github.com/susiegriggo/phlegm/blob/main/src/metrics.py),
+which is the Elofsson lab's [`pdockq2.py`](https://gitlab.com/ElofssonLab/afm-benchmark/-/blob/main/src/pdockq2.py)
+reading ColabFold's score JSON instead of an AlphaFold pickle. Recomputing it that way from the
+ColabFold outputs of the 2026-11-22 rerun reproduced every value in her pickles exactly. The site
+shows it as "Interface PAE score".
+
 To rebuild after new predictions:
 
 ```
