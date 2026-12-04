@@ -244,7 +244,9 @@
       ptm: ['pTM', 'Predicted TM-score', 2],
       pdockq2: ['pDockQ2', 'pDockQ2, mean over chains', 3],
       mean_plddt: ['pLDDT', 'Mean pLDDT', 1],
-      avgif_pae: ['avgif PAE', 'Average interface PAE score (avgif_pae), mean over chains', 3],
+      // Not a distance: pDockQ2's normalised PAE, 1/(1+(PAE/10 Å)²), averaged over residue pairs
+      // within 8 Å across each chain's interfaces (ElofssonLab afm-benchmark src/pdockq2.py).
+      avgif_pae: ['Interface PAE score', 'Interface PAE score (avgif_pae): mean of 1/(1+(PAE/10 Å)²) over residue pairs within 8 Å across interfaces, 0–1, higher is better; mean over chains', 3],
     };
     const metricsCache = {};
     const getMetrics = (path) => {
