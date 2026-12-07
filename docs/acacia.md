@@ -206,8 +206,7 @@ under `rerun_swap_2026-12-05/` and `metrics_pkl_clean_2026-12-05/`.
 `.github/workflows/pages.yml` runs `npm test` and then `scripts/stage_site.sh`. The script
 copies an allowlist of files into `_site/`. It fails if the result is larger than 40 MB, or
 contains PNG, PDB or `.gz` files outside `images/`, or contains git-lfs pointers. On a push to
-the site branch (`main` in PHROG_structures_dev, `oligomers` in PHROG_structures), `_site/` is
-deployed with `actions/deploy-pages`. Pull requests run only the build and checks.
+`main` (in both repositories), `_site/` is deployed with `actions/deploy-pages`. Pull requests run only the build and checks.
 
 The checkout is sparse and blobless, so CI fetches only the front end even if a branch holds
 data directories.
@@ -244,6 +243,10 @@ Production was moved over in two stages.
    - `main`, `oligomers` and `v0.1` were pushed to a new `linsalrob/PHROG_structures`. The
      `v0.1` release was recreated, and Pages deploys from `oligomers` through the workflow
      (the `github-pages` environment allows `oligomers`).
+
+On 2026-12-07 production `main` was fast-forwarded to `oligomers` (`c73f952`), the workflow
+was switched to deploy from `main` (`9644e24`), and `oligomers` was deleted. Production's
+`pages.yml` is now identical to this repository's.
 
 LFS storage is charged until the archive is deleted, and the monthly figure resets on the first
 of the following month. Re-enable the Zenodo GitHub integration on the new repository before the
